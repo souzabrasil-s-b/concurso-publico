@@ -582,8 +582,8 @@
     position: absolute; left: 12px; font-size: 14px;
     pointer-events: none; opacity: 0.4;
   }
-  .filtro-input {
-    width: 100%; padding: 10px 36px 10px 36px;
+  .filtro-search-wrap .filtro-input {
+    width: 100%; padding: 10px 36px 10px 38px;
     border: 1.5px solid var(--cinza-2); border-radius: var(--radius-sm);
     font-family: var(--sf); font-size: 14px; color: var(--texto);
     background: var(--cinza-bg); transition: all 0.15s;
@@ -1604,16 +1604,16 @@
         let medal = '', color, bg, borderColor;
         if (temNotaVal) {
           if (pos === 1) {
-            medal = '🥇'; color = '#f5c518'; bg = 'rgba(245,197,24,0.15)'; borderColor = 'rgba(245,197,24,0.35)';
+            medal = '🥇'; color = '#7A5C00'; bg = 'rgba(245,197,24,0.15)'; borderColor = 'rgba(245,197,24,0.35)';
           } else if (pos === 2) {
-            medal = '🥈'; color = '#9eaebb'; bg = 'rgba(158,174,187,0.15)'; borderColor = 'rgba(158,174,187,0.35)';
+            medal = '🥈'; color = '#4F5F6D'; bg = 'rgba(158,174,187,0.15)'; borderColor = 'rgba(158,174,187,0.35)';
           } else if (pos === 3) {
-            medal = '🥉'; color = '#cd7f32'; bg = 'rgba(205,127,50,0.15)'; borderColor = 'rgba(205,127,50,0.35)';
+            medal = '🥉'; color = '#8A4B12'; bg = 'rgba(205,127,50,0.15)'; borderColor = 'rgba(205,127,50,0.35)';
           } else {
-            medal = ''; color = '#7ab3d4'; bg = 'rgba(122,179,212,0.12)'; borderColor = 'rgba(122,179,212,0.25)';
+            medal = ''; color = '#1F6690'; bg = 'rgba(122,179,212,0.12)'; borderColor = 'rgba(122,179,212,0.25)';
           }
         } else {
-          color = 'rgba(255,255,255,0.45)'; bg = 'rgba(107,127,150,0.12)'; borderColor = 'rgba(107,127,150,0.20)';
+          color = '#5A6675'; bg = 'rgba(107,127,150,0.12)'; borderColor = 'rgba(107,127,150,0.20)';
         }
         const medalSpan = medal ? `${medal} ` : '';
         colocacaoHtml = `<span style="display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:${color};background:${bg};border:1px solid ${borderColor};border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle;">${medalSpan}${pos}º</span>`;
