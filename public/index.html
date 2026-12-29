@@ -943,34 +943,80 @@
     contadores: {},   // cargo → count
     notasLiberadas: false,
     cargos: [
-      { nome: 'Professor de Língua Portuguesa – 20h', emoji: '🗣️', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Matemática – 20h',        emoji: '🔢', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de História – 20h',          emoji: '📜', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Geografia – 20h',         emoji: '🌎', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Biologia – 20h',          emoji: '🧬', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Física – 20h',            emoji: '⚛️', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Química – 20h',           emoji: '🧪', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Artes – 20h',             emoji: '🎨', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Educação Física – 20h',   emoji: '🏃', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Filosofia – 20h',         emoji: '🧠', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Sociologia – 20h',        emoji: '🤝', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Inglês – 20h',            emoji: '🇬🇧', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor de Ciclo – 20h',             emoji: '🔄', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor (Ensino Mediado por Tecnologia) – 20h', emoji: '💻', jornada: '20h', vagas: '6453', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Pedagogo – 20h',                       emoji: '🎓', jornada: '20h', vagas: '394',  grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Pedagogo – 40h',                       emoji: '🎓', jornada: '40h', vagas: '100',  grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Professor (Tempo Integral – CETI) – 40h', emoji: '🏫', jornada: '40h', vagas: '—', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Pedagogo (Tempo Integral – CETI) – 40h',  emoji: '🏫', jornada: '40h', vagas: '30', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Bibliotecário – 30h',                  emoji: '📚', jornada: '30h', vagas: '63',   grupo: 'Magistério e Pedagogia', nivel: 'superior' },
-      { nome: 'Nutricionista – 30h',                  emoji: '🥗', jornada: '30h', vagas: '15',   grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
-      { nome: 'Assistente Social – 30h',              emoji: '🤲', jornada: '30h', vagas: '8',    grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
-      { nome: 'Engenheiro – 40h',                     emoji: '🔧', jornada: '40h', vagas: '8',    grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
-      { nome: 'Contador – 40h',                       emoji: '📊', jornada: '40h', vagas: '6',    grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
-      { nome: 'Psicólogo – 30h',                      emoji: '💬', jornada: '30h', vagas: '4',    grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
-      { nome: 'Estatístico – 40h',                    emoji: '📈', jornada: '40h', vagas: '3',    grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
-      { nome: 'Assistente Técnico – 40h',             emoji: '🗂️', jornada: '40h', vagas: '449',  grupo: 'Médio/Técnico', nivel: 'medio' },
-      { nome: 'Merendeiro – 40h',                     emoji: '🍽️', jornada: '40h', vagas: '329',  grupo: 'Fundamental', nivel: 'fundamental' },
+      { nome: 'Professor de Língua Portuguesa – 20h', emoji: '🗣️', jornada: '20h', vagas: '436', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Matemática – 20h',        emoji: '🔢', jornada: '20h', vagas: '566', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de História – 20h',          emoji: '📜', jornada: '20h', vagas: '231', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Geografia – 20h',         emoji: '🌎', jornada: '20h', vagas: '234', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Biologia – 20h',          emoji: '🧬', jornada: '20h', vagas: '141', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Física – 20h',            emoji: '⚛️', jornada: '20h', vagas: '160', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Química – 20h',           emoji: '🧪', jornada: '20h', vagas: '122', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Artes – 20h',             emoji: '🎨', jornada: '20h', vagas: '91', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Educação Física – 20h',   emoji: '🏃', jornada: '20h', vagas: '149', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Filosofia – 20h',         emoji: '🧠', jornada: '20h', vagas: '69', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Sociologia – 20h',        emoji: '🤝', jornada: '20h', vagas: '56', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Inglês – 20h',            emoji: '🇬🇧', jornada: '20h', vagas: '221', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Ciclo – 20h',             emoji: '🔄', jornada: '20h', vagas: '360', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Ciências Naturais – 20h', emoji: '🔬', jornada: '20h', vagas: '133', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Ensino Religioso – 20h', emoji: '🕊️', jornada: '20h', vagas: '26', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Espanhol – 20h', emoji: '🇪🇸', jornada: '20h', vagas: '4', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Francês – 20h', emoji: '🇫🇷', jornada: '20h', vagas: '2', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Japonês – 20h', emoji: '🇯🇵', jornada: '20h', vagas: '10', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor (Ensino Mediado por Tecnologia) – 20h', emoji: '💻', jornada: '20h', vagas: '792', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Pedagogo – 20h',                       emoji: '🎓', jornada: '20h', vagas: '365',  grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Pedagogo – 40h',                       emoji: '🎓', jornada: '40h', vagas: '30',  grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Língua Portuguesa – 40h', emoji: '🗣️', jornada: '40h', vagas: '32', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Matemática – 40h', emoji: '🔢', jornada: '40h', vagas: '26', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Inglês – 40h', emoji: '🇬🇧', jornada: '40h', vagas: '17', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de História – 40h', emoji: '📜', jornada: '40h', vagas: '5', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Geografia – 40h', emoji: '🌎', jornada: '40h', vagas: '5', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Biologia – 40h', emoji: '🧬', jornada: '40h', vagas: '5', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Física – 40h', emoji: '⚛️', jornada: '40h', vagas: '5', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Professor de Educação Física – 40h', emoji: '🏃', jornada: '40h', vagas: '5', grupo: 'Magistério e Pedagogia', nivel: 'superior' },
+      { nome: 'Profissional de Apoio ao Escolar (Educação Especial) – 20h', emoji: '🧩', jornada: '20h', vagas: '1157', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Professor de Sala de Recursos (Educação Especial) – 20h', emoji: '♿', jornada: '20h', vagas: '74', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Intérprete de Libras (Educação Especial) – 20h', emoji: '🤟', jornada: '20h', vagas: '58', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Professor de Libras (Educação Especial) – 20h', emoji: '🤟', jornada: '20h', vagas: '5', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Professor de Ciclo (Educação Especial) – 20h', emoji: '🔄', jornada: '20h', vagas: '15', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Professor de Educação Física (Educação Especial) – 20h', emoji: '🏃', jornada: '20h', vagas: '1', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Professor de Geografia (Educação Especial) – 20h', emoji: '🌎', jornada: '20h', vagas: '1', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Professor de História (Educação Especial) – 20h', emoji: '📜', jornada: '20h', vagas: '1', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Professor de Língua Portuguesa (Educação Especial) – 20h', emoji: '🗣️', jornada: '20h', vagas: '1', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Professor de Matemática (Educação Especial) – 20h', emoji: '🔢', jornada: '20h', vagas: '1', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Professor de Química (Educação Especial) – 20h', emoji: '🧪', jornada: '20h', vagas: '1', grupo: 'Educação Especial', nivel: 'superior' },
+      { nome: 'Professor de Ciclo (Ensino Prisional) – 20h', emoji: '🔄', jornada: '20h', vagas: '8', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Professor de Língua Portuguesa (Ensino Prisional) – 20h', emoji: '🗣️', jornada: '20h', vagas: '8', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Professor de Matemática (Ensino Prisional) – 20h', emoji: '🔢', jornada: '20h', vagas: '8', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Professor de Química (Ensino Prisional) – 20h', emoji: '🧪', jornada: '20h', vagas: '7', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Professor de Física (Ensino Prisional) – 20h', emoji: '⚛️', jornada: '20h', vagas: '6', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Professor de Biologia (Ensino Prisional) – 20h', emoji: '🧬', jornada: '20h', vagas: '5', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Professor de História (Ensino Prisional) – 20h', emoji: '📜', jornada: '20h', vagas: '5', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Professor de Ciências Naturais (Ensino Prisional) – 20h', emoji: '🔬', jornada: '20h', vagas: '3', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Professor de Inglês (Ensino Prisional) – 20h', emoji: '🇬🇧', jornada: '20h', vagas: '3', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Professor de Geografia (Ensino Prisional) – 20h', emoji: '🌎', jornada: '20h', vagas: '2', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Professor de Filosofia (Ensino Prisional) – 20h', emoji: '🧠', jornada: '20h', vagas: '1', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Pedagogo (Ensino Prisional) – 20h', emoji: '🎓', jornada: '20h', vagas: '1', grupo: 'Ensino Prisional', nivel: 'superior' },
+      { nome: 'Bibliotecário – 30h',                  emoji: '📚', jornada: '30h', vagas: '95',   grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
+      { nome: 'Nutricionista – 30h',                  emoji: '🥗', jornada: '30h', vagas: '27',   grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
+      { nome: 'Assistente Social – 30h',              emoji: '🤲', jornada: '30h', vagas: '10',    grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
+      { nome: 'Engenheiro Civil – 30h', emoji: '🏗️', jornada: '30h', vagas: '5', grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
+      { nome: 'Engenheiro Eletricista – 30h', emoji: '🔌', jornada: '30h', vagas: '2', grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
+      { nome: 'Contador – 30h',                       emoji: '📊', jornada: '30h', vagas: '6',    grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
+      { nome: 'Psicólogo – 30h',                      emoji: '💬', jornada: '30h', vagas: '13',    grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
+      { nome: 'Estatístico – 30h',                    emoji: '📈', jornada: '30h', vagas: '3',    grupo: 'Apoio Multidisciplinar/Admin.', nivel: 'superior' },
+      { nome: 'Assistente Técnico – 30h',             emoji: '🗂️', jornada: '30h', vagas: '482',  grupo: 'Médio/Técnico', nivel: 'medio' },
+      { nome: 'Merendeiro – 30h',                     emoji: '🍽️', jornada: '30h', vagas: '295',  grupo: 'Fundamental', nivel: 'fundamental' },
     ]
+  };
+
+  // Cargos renomeados para seguir o edital (jornada de 30h; Pedagogo 40h único):
+  // inscrições antigas guardam o nome velho no Firestore e são exibidas com o novo.
+  const CARGOS_RENOMEADOS = {
+    'Engenheiro – 40h': 'Engenheiro – 30h',
+    'Pedagogo (Tempo Integral – CETI) – 40h': 'Pedagogo – 40h',
+    'Contador – 40h': 'Contador – 30h',
+    'Estatístico – 40h': 'Estatístico – 30h',
+    'Assistente Técnico – 40h': 'Assistente Técnico – 30h',
+    'Merendeiro – 40h': 'Merendeiro – 30h',
   };
 
   // ── RENDER SELECTS DE CARGOS ──
@@ -1934,7 +1980,7 @@
     editIdx = null;
   }
 
-  function salvarEdicao() {
+  async function salvarEdicao() {
     const nome = document.getElementById('editNome').value.trim();
     const cargoVal = document.getElementById('editCargo').value;
     if (!nome) { document.getElementById('editNome').style.borderColor='#e05252'; setTimeout(()=>document.getElementById('editNome').style.borderColor='',1200); return; }
@@ -1942,30 +1988,32 @@
     const cargo = cargoVal.split('|')[0];
     const nivel = cargoVal.split('|')[3];
 
-    if (editIdx !== null) {
-      // Editar existente — editIdx guarda Firestore _id (estável)
-      const ins = state.inscritos.find(i => i._id === editIdx);
-      if (!ins) return;
-      const antigoCargo = ins.cargo;
-      if (antigoCargo !== cargo) {
-        state.contadores[antigoCargo]--;
-        if (state.contadores[antigoCargo] <= 0) delete state.contadores[antigoCargo];
-        state.contadores[cargo] = (state.contadores[cargo] || 0) + 1;
-      }
-      ins.nome = nome;
-      ins.cargo = cargo;
-      ins.nivel = nivel;
-      showToast('✅ Candidato atualizado.');
-    } else {
-      // Adicionar novo
-      state.inscritos.unshift({ nome, cargo, nivel, ts: new Date() });
-      state.contadores[cargo] = (state.contadores[cargo] || 0) + 1;
-      showToast('✅ Candidato adicionado.');
-    }
+    const idEditado = editIdx;   // null = adicionar novo; senão, Firestore _id (estável)
+    if (idEditado !== null && !state.inscritos.some(i => i._id === idEditado)) return;
 
-    fecharModalEdit();
-    renderLista(); renderTabela(); renderStats();
-    renderAdminPanel();
+    // Grava no banco primeiro; se falhar, mantém o modal aberto e nada muda na tela
+    if (!window.atualizarInscricaoFirestore || !window.adicionarInscricaoFirestore) {
+      showToast('⚠️ Sem conexão com o banco de dados. Recarregue a página.');
+      return;
+    }
+    const btn = document.querySelector('#modalEdit .btn-save');
+    btn.disabled = true;   // evita gravar duas vezes com clique duplo
+    try {
+      if (idEditado !== null) await window.atualizarInscricaoFirestore(idEditado, { nome, cargo, nivel });
+      else                    await window.adicionarInscricaoFirestore({ nome, cargo, nivel });
+    } catch (e) {
+      console.error('Erro ao salvar candidato', e);
+      const semPermissao = String(e && (e.code || e.message) || '').toLowerCase().includes('permission');
+      showToast(semPermissao
+        ? '⛔ O Firebase recusou a gravação (regras sem permissão em "inscritos").'
+        : '⚠️ Não foi possível salvar o candidato.');
+      return;
+    } finally {
+      btn.disabled = false;
+    }
+    showToast(idEditado !== null ? '✅ Candidato atualizado.' : '✅ Candidato adicionado.');
+    // O onSnapshot já atualizou lista, contadores e ranking.
+    if (editIdx === idEditado) fecharModalEdit();
   }
 
   function fecharAdmin() {
@@ -2109,6 +2157,7 @@
     state.inscritos = snapshot.docs.map(d => ({
       _id: d.id,
       ...d.data(),
+      cargo: CARGOS_RENOMEADOS[d.data().cargo] || d.data().cargo,
       ts: d.data().ts?.toDate ? d.data().ts.toDate() : new Date(d.data().ts)
     }));
     // Recalcula contadores
@@ -2150,6 +2199,16 @@
   // ── ATUALIZAR NOTA NO FIRESTORE ──
   window.atualizarNotaFirestore = async function(id, nota, notaEdicoes) {
     try { await updateDoc(doc(db, 'inscritos', id), { nota, notaEdicoes }); } catch(e) { console.error(e); }
+  };
+
+  // ── ADICIONAR PELO PAINEL NO FIRESTORE (erros são tratados em salvarEdicao) ──
+  window.adicionarInscricaoFirestore = function(dados) {
+    return addDoc(inscritosCol, { ...dados, ts: new Date(), nota: null, notaEdicoes: 0 });
+  };
+
+  // ── EDITAR INSCRIÇÃO NO FIRESTORE (erros são tratados em salvarEdicao) ──
+  window.atualizarInscricaoFirestore = function(id, dados) {
+    return updateDoc(doc(db, 'inscritos', id), dados);
   };
 
   // ── LIMPAR TUDO NO FIRESTORE ──
