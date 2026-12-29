@@ -474,6 +474,10 @@
   #cargo-info .ci-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   #cargo-info .ci-jornada { background: #fff; border-radius: var(--radius-xs); padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--azul); border: 1px solid var(--cinza-2); }
 
+  #cargo-info .ci-concorrencia { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--texto-2); }
+  .aviso-concorrencia { font-size: 11px; line-height: 1.4; color: var(--texto-3); margin-top: 10px; }
+  .top3-sub { display: block; font-size: 10px; font-weight: 400; color: var(--texto-3); }
+
   /* ── BTN INSCREVER ── */
   .btn-inscrever {
     width: 100%;
@@ -843,6 +847,7 @@
             <span class="ci-jornada" id="ci-jornada">—</span>
           </div>
         </div>
+        <div id="ci-concorrencia" class="ci-concorrencia"></div>
       </div>
     </div>
 
@@ -877,9 +882,9 @@
       <table>
         <thead>
           <tr>
-            <th>Cargo</th>
-            <th>Nível</th>
+            <th style="width:50%;">Cargo</th>
             <th style="text-align:center;">Inscritos</th>
+            <th style="text-align:right;">Por vaga</th>
           </tr>
         </thead>
         <tbody id="tabela-body">
@@ -887,6 +892,7 @@
         </tbody>
       </table>
     </div>
+    <p class="aviso-concorrencia">Simulação com os inscritos neste app e as vagas do edital em todo o estado. Não é a concorrência oficial.</p>
   </div>
 
   <!-- LISTA DE INSCRITOS -->
@@ -1411,6 +1417,16 @@
     if (!sel.value) { box.style.display = 'none'; return; }
     const [, jornada] = sel.value.split('|');
     document.getElementById('ci-jornada').textContent = `⏱ ${jornada} semanais`;
+    // Vagas, inscritos e concorrência do cargo escolhido
+    const nome = sel.value.split('|')[0];
+    const inscritos = state.contadores[nome] || 0;
+    const vagas = getVagas(nome);
+    const partes = [];
+    if (vagas) partes.push(plural(vagas, 'vaga', 'vagas'));
+    partes.push(inscritos ? plural(inscritos, 'inscrito', 'inscritos') : 'nenhum inscrito ainda');
+    const conc = textoConcorrencia(nome);
+    document.getElementById('ci-concorrencia').innerHTML =
+      partes.join(' · ') + (conc ? ` · <strong>${conc} por vaga</strong>` : '');
     box.style.display = 'block';
   }
 
@@ -1659,14 +1675,14 @@
       const pct = Math.round((count / max) * 100);
       return `
         <tr>
-          <td>${esc(cargo)}</td>
-          <td><span class="nivel-badge ${NIVEL_CLASS[nivel]}">${NIVEL_LABEL[nivel]}</span></td>
+          <td>${esc(cargo)}<br><span class="nivel-badge ${NIVEL_CLASS[nivel]}" style="display:inline-block;margin-top:4px;">${NIVEL_LABEL[nivel]}</span></td>
           <td class="bar-cell">
             <div class="bar-wrap">
               <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-              <div class="bar-count">${count}</div>
+              <div class="bar-count">${count.toLocaleString('pt-BR')}</div>
             </div>
           </td>
+          <td style="text-align:right;font-weight:600;white-space:nowrap;">${textoConcorrencia(cargo, true) || '—'}</td>
         </tr>
       `;
     }).join('');
@@ -1676,7 +1692,10 @@
   function renderStats() {
     const total = state.inscritos.length;
     const cargosCount = Object.keys(state.contadores).length;
-    const entries = Object.entries(state.contadores).sort((a,b)=>b[1]-a[1]);
+    // Mais disputados = mais inscritos por vaga; empate: mais inscritos. Sem vagas no edital, por último.
+    const entries = Object.entries(state.contadores)
+      .sort((a,b) => (getConcorrencia(b[0]) ?? -1) - (getConcorrencia(a[0]) ?? -1) || b[1]-a[1]);
+    mostrarInfoCargo();
     document.getElementById('total-inscritos').textContent = total;
     document.getElementById('total-cargos').textContent = cargosCount;
     const liderEl = document.getElementById('cargo-lider');
@@ -1688,11 +1707,32 @@
       liderEl.innerHTML = entries.slice(0,10).map(([cargo, count], i) => `
         <div class="top3-item">
           <span class="top3-pos ${medals[i]}">${nums[i]}</span>
-          <span class="top3-nome">${esc(cargo)}</span>
-          <span class="top3-count">${count}</span>
+          <span class="top3-nome">${esc(cargo)}<span class="top3-sub">${plural(count, 'inscrito', 'inscritos')}${getVagas(cargo) ? ' · ' + plural(getVagas(cargo), 'vaga', 'vagas') : ''}</span></span>
+          <span class="top3-count" style="white-space:nowrap;">${textoConcorrencia(cargo, true) ? textoConcorrencia(cargo, true) + ' por vaga' : '—'}</span>
         </div>
       `).join('');
     }
+  }
+
+  // ── CONCORRÊNCIA (inscritos no app ÷ vagas do edital) ──
+  function getVagas(cargo) {
+    const c = state.cargos.find(c => c.nome === cargo);
+    const n = c ? parseInt(String(c.vagas).replace(/\./g, ''), 10) : NaN;
+    return n > 0 ? n : null;   // null = vagas a definir ou cargo fora do edital
+  }
+  function getConcorrencia(cargo) {
+    const vagas = getVagas(cargo);
+    return vagas ? (state.contadores[cargo] || 0) / vagas : null;
+  }
+  // Ex.: "10", "2,5", "menos de 1" (ou "<1" no formato curto); vazio se não há inscritos ou vagas
+  function textoConcorrencia(cargo, curto) {
+    const c = getConcorrencia(cargo);
+    if (!c) return '';
+    if (c < 1) return curto ? '&lt;1' : 'menos de 1';
+    return c.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  }
+  function plural(n, um, varios) {
+    return `${n.toLocaleString('pt-BR')} ${n === 1 ? um : varios}`;
   }
 
   // ── HELPERS ──
